@@ -1,4 +1,3 @@
-
 def integer_nth_root(x, n):
     if x < 0 or n <= 0:
         raise ValueError("Invalid input")
