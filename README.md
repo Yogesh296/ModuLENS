@@ -33,6 +33,7 @@ ModuLENS/
 │   ├── pollard_rho.py
 │   ├── wiener.py
 │   ├── common_modulus.py
+|   ├── low_public_exponent.py
 │   └── gcd_attack.py
 │
 ├── keys/
@@ -53,6 +54,7 @@ ModuLENS/
 ├── testpollard.py
 ├── testweiner.py
 ├── testfermat.py
+├── testlow_public_expo.py
 │
 ├── .gitignore
 └── README.md
@@ -83,6 +85,7 @@ The following techniques have been explored and implemented as individual module
 | GCD Attack            | Detecting shared prime factors between RSA moduli                                         |
 | Wiener Attack         | Exploiting an unusually small private exponent                                            |
 | Common Modulus Attack | Recovering a message when the same modulus is used with suitable coprime public exponents |
+| Low Public Exponent Attack | Small exponent lets roots recover plaintext|
 
 These implementations are being tested independently before integration into the automated analysis pipeline.
 
@@ -95,6 +98,7 @@ python testgcd.py
 python testpollard.py
 python testweiner.py
 python testcommon.py
+python testlow_public_expo.py
 python test_signature.py
 ```
 
