@@ -1,4 +1,4 @@
-from fermat import fermat_factor
+from attacks.fermat import fermat_factor
 
 n = 101*107
 
