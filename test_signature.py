@@ -9,6 +9,14 @@ _,d = private_key
 
 message = "hello bob"
 
+k = (n.bit_length() + 7) // 8
+
+encoded = encode_hash(message, k)
+
+# Generate signature using your modular exponentiation
+signature = mod_exp(encoded, d, n)
+
+
 #Verify Orginal message
 print(verify_signature(message,signature,n,e))
 
