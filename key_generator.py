@@ -100,28 +100,6 @@ def save_keys(public_key, private_key):
 
     print("RSA keys generated and saved successfully!")
 
-def sign_message(message: bytes, private_key: tuple) -> int:
-    """Signs a message using the private key."""
-    d, n = private_key
-    # Hash the message using SHA-256 and convert to integer
-    digest = hashlib.sha256(message).digest()
-    hash_int = int.from_bytes(digest, byteorder="big")
-
-    # Signature = (hash ^ d) mod n
-    signature = pow(hash_int, d, n)
-    return signature
-
-
-def verify_signature(message: bytes, signature: int, public_key: tuple) -> bool:
-    """Verifies an RSA signature using the public key."""
-    e, n = public_key
-    digest = hashlib.sha256(message).digest()
-    expected_hash_int = int.from_bytes(digest, byteorder="big")
-
-    # Decrypt signature = (signature ^ e) mod n
-    decrypted_hash_int = pow(signature, e, n)
-
-    return expected_hash_int == decrypted_hash_int
 
 if __name__ == "__main__":
 
